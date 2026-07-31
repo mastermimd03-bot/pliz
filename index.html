@@ -1,0 +1,625 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrowthForge Digital · Marketing Agency</title>
+  <!-- Google Fonts: Space Grotesk + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #050816;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #050816; }
+    ::-webkit-scrollbar-thumb { background: #3B82F6; border-radius: 12px; }
+
+    .glass {
+      background: rgba(17, 24, 39, 0.5);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.6);
+      border-radius: 24px;
+    }
+
+    .cursor-glow {
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(59,130,246,0.06) 0%, rgba(139,92,246,0.02) 70%, transparent 90%);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: screen;
+    }
+
+    .float-icon {
+      position: fixed;
+      font-size: 2rem;
+      opacity: 0.02;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatIcon 22s infinite alternate ease-in-out;
+    }
+    @keyframes floatIcon {
+      0% { transform: translate(0,0) rotate(0deg) scale(0.8); }
+      100% { transform: translate(30px, -30px) rotate(15deg) scale(1.1); }
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: 
+        radial-gradient(ellipse at 20% 30%, rgba(59,130,246,0.08), transparent 60%),
+        radial-gradient(ellipse at 80% 70%, rgba(139,92,246,0.06), transparent 60%),
+        radial-gradient(ellipse at 50% 50%, rgba(6,182,212,0.03), transparent 70%);
+    }
+
+    section {
+      position: relative;
+      z-index: 2;
+      padding: 80px 5%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 2.6rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    h2 span { background: linear-gradient(135deg, #3B82F6, #8B5CF6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .btn {
+      padding: 14px 36px;
+      border-radius: 60px;
+      font-weight: 500;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.06);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+      border: none;
+      box-shadow: 0 8px 28px rgba(59,130,246,0.15);
+    }
+    .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 36px rgba(59,130,246,0.25); }
+    .btn-outline:hover { background: rgba(255,255,255,0.04); border-color: #3B82F6; }
+    .btn-success { background: linear-gradient(135deg, #22C55E, #16A34A); border: none; }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      padding: 16px 5%;
+      background: rgba(5,8,22,0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.02);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .navbar .logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; }
+    .navbar .logo span { background: linear-gradient(135deg, #3B82F6, #8B5CF6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.9rem; transition:0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-actions { display: flex; gap: 12px; align-items: center; }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 5% 80px;
+      position: relative;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 10vw, 5.2rem);
+      line-height: 1.05;
+    }
+    .hero h1 span { background: linear-gradient(135deg, #3B82F6, #8B5CF6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p {
+      font-size: 1.2rem;
+      font-weight: 300;
+      margin: 24px 0 36px;
+      opacity: 0.7;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Dashboard preview */
+    .dash-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .dash-widget {
+      background: rgba(17,24,39,0.4);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 16px 14px;
+      border: 1px solid rgba(255,255,255,0.02);
+      text-align: left;
+    }
+    .dash-widget .num { font-size: 1.6rem; font-weight: 700; color: #3B82F6; font-family: 'Space Grotesk', sans-serif; }
+    .dash-widget .label { font-size:0.7rem; opacity:0.4; }
+
+    /* Trusted */
+    .trusted-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 20px;
+      opacity: 0.3;
+      transition:0.3s;
+    }
+    .trusted-grid:hover { opacity: 0.7; }
+    .trusted-grid span { font-size: 1.2rem; font-weight: 500; color: #aaa; letter-spacing: 2px; }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .service-card {
+      background: rgba(17,24,39,0.4);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 24px 16px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.02);
+      transition: 0.3s;
+    }
+    .service-card:hover { border-color: rgba(59,130,246,0.1); transform: translateY(-6px); box-shadow: 0 0 40px rgba(59,130,246,0.02); }
+    .service-card i { font-size: 2.4rem; color: #3B82F6; margin-bottom: 12px; }
+
+    /* Metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+      gap: 20px;
+      margin-top: 20px;
+      text-align:center;
+    }
+    .metric .num { font-size: 2.6rem; font-weight: 700; color: #3B82F6; font-family: 'Space Grotesk', sans-serif; }
+    .metric .label { opacity:0.4; font-size:0.9rem; }
+
+    /* Case Studies */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .case-card {
+      background: rgba(17,24,39,0.4);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 20px 16px;
+      border: 1px solid rgba(255,255,255,0.02);
+      transition:0.3s;
+      text-align:center;
+    }
+    .case-card:hover { border-color: rgba(59,130,246,0.08); transform: translateY(-4px); }
+    .case-card .icon { font-size: 2.4rem; color: #8B5CF6; margin-bottom:8px; }
+
+    /* Industries */
+    .industry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .industry-card {
+      background: rgba(17,24,39,0.3);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.02);
+      transition:0.3s;
+      font-size:0.9rem;
+    }
+    .industry-card:hover { border-color: rgba(139,92,246,0.1); transform: translateY(-4px); }
+
+    /* Testimonials */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .testimonial-card {
+      background: rgba(17,24,39,0.4);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.02);
+    }
+    .testimonial-card .stars { color: #FACC15; }
+    .testimonial-card .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg,#3B82F6,#8B5CF6); display: inline-flex; align-items: center; justify-content: center; margin-right:10px; }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .pricing-card {
+      background: rgba(17,24,39,0.4);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 28px 20px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.02);
+      transition:0.3s;
+    }
+    .pricing-card:hover { transform: translateY(-4px); }
+    .pricing-card.popular { border-color: #3B82F6; box-shadow: 0 0 40px rgba(59,130,246,0.04); }
+    .pricing-card .price { font-size: 2.6rem; font-weight: 700; font-family: 'Space Grotesk', sans-serif; }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, rgba(59,130,246,0.04), rgba(139,92,246,0.04));
+      border-radius: 40px;
+      padding: 60px 30px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.02);
+    }
+    .cta-section h2 { font-size: 3rem; }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid rgba(255,255,255,0.02);
+      padding: 40px 5% 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .footer .social a { color: #4a4a5a; margin-left: 18px; font-size:1.1rem; transition:0.2s; }
+    .footer .social a:hover { color: #3B82F6; }
+
+    #scrollTop {
+      position: fixed; bottom:24px; right:24px;
+      background: linear-gradient(135deg,#3B82F6,#8B5CF6);
+      color:#fff; border:none;
+      border-radius:60px; padding:12px 16px;
+      box-shadow:0 8px 24px rgba(59,130,246,0.08);
+      cursor:pointer; z-index:999;
+      opacity:0; pointer-events:none; transition:0.25s;
+    }
+    #scrollTop.visible { opacity:1; pointer-events:auto; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .navbar { flex-wrap: wrap; gap:10px; }
+      .nav-actions .btn { padding:8px 18px; font-size:0.8rem; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .dash-preview { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      section { padding: 60px 4%; }
+      .services-grid { grid-template-columns: 1fr; }
+      .dash-preview { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="float-icon" style="top:10%;left:5%;">📈</div>
+  <div class="float-icon" style="bottom:20%;right:8%;animation-delay:-8s;">🚀</div>
+  <div class="float-icon" style="top:50%;left:85%;animation-delay:-16s;">💡</div>
+
+  <button id="scrollTop" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="logo">Growth<span>Forge</span> Digital</div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#case-studies">Case Studies</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#" class="btn" style="padding:8px 20px;font-size:0.85rem;">Book a Call</a>
+      <a href="#" class="btn btn-primary" style="padding:8px 20px;font-size:0.85rem;">Get Proposal</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div style="font-size:1.4rem;margin-bottom:12px;opacity:0.3;">🚀</div>
+      <h1>Grow Your Business with <br /><span>Data-Driven Digital Marketing</span></h1>
+      <p>We help brands increase traffic, generate qualified leads, boost conversions, and maximize ROI using SEO, paid advertising, content marketing, social media, and AI-powered marketing strategies.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+        <a href="#" class="btn btn-primary"><i class="fas fa-clipboard-list"></i> Get Free Marketing Audit</a>
+        <a href="#" class="btn btn-outline"><i class="fas fa-eye"></i> View Case Studies</a>
+      </div>
+      <!-- Dashboard Preview -->
+      <div class="dash-preview">
+        <div class="dash-widget"><div class="num">500+</div><div class="label">Businesses Served</div></div>
+        <div class="dash-widget"><div class="num">$50M+</div><div class="label">Ad Spend Managed</div></div>
+        <div class="dash-widget"><div class="num">1B+</div><div class="label">Impressions</div></div>
+        <div class="dash-widget"><div class="num">98%</div><div class="label">Satisfaction</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUSTED BY -->
+  <section>
+    <p style="text-align:center;opacity:0.2;font-size:0.9rem;letter-spacing:2px;">TRUSTED BY INDUSTRY LEADERS</p>
+    <div class="trusted-grid">
+      <span>Google</span> <span>Meta</span> <span>Shopify</span>
+      <span>HubSpot</span> <span>Amazon</span> <span>Adobe</span>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2>Our <span>Services</span></h2>
+    <div class="services-grid">
+      <div class="service-card"><i class="fas fa-search"></i><h4>SEO</h4><p style="font-size:0.85rem;opacity:0.5;">Search Engine Optimization</p></div>
+      <div class="service-card"><i class="fas fa-ad"></i><h4>PPC</h4><p style="font-size:0.85rem;opacity:0.5;">Paid Advertising</p></div>
+      <div class="service-card"><i class="fas fa-share-alt"></i><h4>Social Media</h4><p style="font-size:0.85rem;opacity:0.5;">Content & Community</p></div>
+      <div class="service-card"><i class="fas fa-pen-fancy"></i><h4>Content Marketing</h4><p style="font-size:0.85rem;opacity:0.5;">Blogs & Copywriting</p></div>
+      <div class="service-card"><i class="fas fa-paint-brush"></i><h4>Branding</h4><p style="font-size:0.85rem;opacity:0.5;">Identity & Strategy</p></div>
+      <div class="service-card"><i class="fas fa-laptop-code"></i><h4>Web Development</h4><p style="font-size:0.85rem;opacity:0.5;">Sites & Landing Pages</p></div>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <section>
+    <h2>Impact <span>Metrics</span></h2>
+    <div class="metrics-grid">
+      <div class="metric"><div class="num" data-count="500">0</div><div class="label">Businesses Served</div></div>
+      <div class="metric"><div class="num" data-count="50">0</div><div class="label">M+ Ad Spend</div></div>
+      <div class="metric"><div class="num" data-count="1">0</div><div class="label">B+ Impressions</div></div>
+      <div class="metric"><div class="num" data-count="98">0</div><div class="label">Satisfaction %</div></div>
+      <div class="metric"><div class="num" data-count="350">0</div><div class="label">Avg ROI %</div></div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section id="case-studies">
+    <h2>Case <span>Studies</span></h2>
+    <div class="case-grid">
+      <div class="case-card"><div class="icon"><i class="fas fa-shopping-cart"></i></div><h4>Ecommerce Growth</h4><p style="font-size:0.8rem;opacity:0.4;">+320% revenue increase</p></div>
+      <div class="case-card"><div class="icon"><i class="fas fa-cloud"></i></div><h4>SaaS Lead Gen</h4><p style="font-size:0.8rem;opacity:0.4;">180% more qualified leads</p></div>
+      <div class="case-card"><div class="icon"><i class="fas fa-utensils"></i></div><h4>Restaurant Social</h4><p style="font-size:0.8rem;opacity:0.4;">2.5M+ impressions</p></div>
+      <div class="case-card"><div class="icon"><i class="fas fa-heartbeat"></i></div><h4>Healthcare SEO</h4><p style="font-size:0.8rem;opacity:0.4;">#1 rankings for 50+ keywords</p></div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section>
+    <h2>Industries <span>We Serve</span></h2>
+    <div class="industry-grid">
+      <div class="industry-card">Healthcare</div>
+      <div class="industry-card">Ecommerce</div>
+      <div class="industry-card">SaaS</div>
+      <div class="industry-card">Real Estate</div>
+      <div class="industry-card">Finance</div>
+      <div class="industry-card">Restaurants</div>
+      <div class="industry-card">Startups</div>
+      <div class="industry-card">Education</div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <h2>Client <span>Testimonials</span></h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"GrowthForge Digital transformed our marketing. We tripled our leads in 6 months."</p><div><span class="avatar"><i class="fas fa-user"></i></span> Sarah Johnson, CEO</div></div>
+      <div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"The best marketing agency we've ever partnered with. Incredible ROI."</p><div><span class="avatar"><i class="fas fa-user"></i></span> Michael Chen, CTO</div></div>
+      <div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Data-driven strategies that actually deliver measurable business growth."</p><div><span class="avatar"><i class="fas fa-user"></i></span> Emily Davis, COO</div></div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <h2>Simple, <span>Transparent Pricing</span></h2>
+    <div class="pricing-grid">
+      <div class="pricing-card"><h3>Starter</h3><div class="price">$1,200</div><p style="opacity:0.4;">/month</p><p style="font-size:0.85rem;margin:12px 0;">For small businesses</p><a href="#" class="btn btn-outline" style="width:100%;justify-content:center;">Get Started</a></div>
+      <div class="pricing-card popular"><h3>Growth</h3><div class="price">$3,500</div><p style="opacity:0.4;">/month</p><p style="font-size:0.85rem;margin:12px 0;">For growing companies</p><a href="#" class="btn btn-primary" style="width:100%;justify-content:center;">Start Growing</a></div>
+      <div class="pricing-card"><h3>Enterprise</h3><div class="price">Custom</div><p style="opacity:0.4;">Contact us</p><p style="font-size:0.85rem;margin:12px 0;">Custom marketing solutions</p><a href="#" class="btn btn-outline" style="width:100%;justify-content:center;">Contact Sales</a></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="cta-section">
+      <h2>Ready to <span>Scale Your Business?</span></h2>
+      <p style="opacity:0.6;margin:16px 0 28px;">Partner with our digital marketing experts and turn clicks into customers with measurable, data-driven strategies.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+        <a href="#" class="btn btn-primary"><i class="fas fa-rocket"></i> Start Your Growth Journey</a>
+        <a href="#" class="btn btn-outline"><i class="fas fa-file-alt"></i> Request Free Proposal</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;">GrowthForge Digital</span> <span style="color:#3a3a4a;">© 2026</span></div>
+    <div class="social">
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // Cursor
+      const glow = document.getElementById('cursorGlow');
+      document.addEventListener('mousemove', e => {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+      });
+
+      // Scroll Top
+      const topBtn = document.getElementById('scrollTop');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) topBtn.classList.add('visible');
+        else topBtn.classList.remove('visible');
+      });
+      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Progress Bar
+      const progress = document.createElement('div');
+      progress.style.position = 'fixed';
+      progress.style.top = '0';
+      progress.style.left = '0';
+      progress.style.height = '2px';
+      progress.style.background = 'linear-gradient(90deg, #3B82F6, #8B5CF6)';
+      progress.style.zIndex = '99999';
+      progress.style.transition = 'width 0.1s';
+      progress.style.width = '0%';
+      document.body.prepend(progress);
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (scrollTop / docHeight) * 100 + '%';
+      });
+
+      // Section Reveal
+      const sections = document.querySelectorAll('section');
+      const revealObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.05 });
+      sections.forEach(s => {
+        s.style.opacity = '0.2';
+        s.style.transform = 'translateY(16px)';
+        s.style.transition = 'all 0.8s ease';
+        revealObs.observe(s);
+      });
+      setTimeout(() => sections.forEach(s => { s.style.opacity = '1'; s.style.transform = 'translateY(0)'; }), 300);
+
+      // Navbar blur
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        navbar.style.background = window.scrollY > 20 ? 'rgba(5,8,22,0.85)' : 'rgba(5,8,22,0.7)';
+      });
+
+      // Metric counters
+      const metrics = document.querySelectorAll('.metric .num');
+      const metricObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = parseInt(el.dataset.count);
+            let current = 0;
+            const step = Math.ceil(target / 35);
+            const interval = setInterval(() => {
+              current += step;
+              if (current >= target) { 
+                if (target === 1) el.textContent = '1B+';
+                else if (target === 50) el.textContent = '50M+';
+                else if (target === 98) el.textContent = '98%';
+                else if (target === 350) el.textContent = '350%';
+                else if (target === 500) el.textContent = '500+';
+                else el.textContent = target + '+';
+                clearInterval(interval); 
+              }
+              else {
+                if (target === 1) el.textContent = current + 'B+';
+                else if (target === 50) el.textContent = current + 'M+';
+                else if (target === 98) el.textContent = current + '%';
+                else if (target === 350) el.textContent = current + '%';
+                else if (target === 500) el.textContent = current + '+';
+                else el.textContent = current + '+';
+              }
+            }, 30);
+            metricObserver.unobserve(el);
+          }
+        });
+      }, { threshold: 0.5 });
+      metrics.forEach(m => metricObserver.observe(m));
+
+      // Dashboard widgets counter animation
+      document.querySelectorAll('.dash-widget .num').forEach(el => {
+        const text = el.textContent;
+        const num = parseFloat(text.replace(/[^0-9.]/g, ''));
+        if (!isNaN(num) && num > 0) {
+          let current = 0;
+          const step = Math.ceil(num / 30);
+          const interval = setInterval(() => {
+            current += step;
+            if (current >= num) { el.textContent = text; clearInterval(interval); }
+            else {
+              if (text.includes('M+')) el.textContent = current + 'M+';
+              else if (text.includes('B+')) el.textContent = current + 'B+';
+              else if (text.includes('%')) el.textContent = current + '%';
+              else if (text.includes('+')) el.textContent = current + '+';
+              else el.textContent = current;
+            }
+          }, 25);
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
